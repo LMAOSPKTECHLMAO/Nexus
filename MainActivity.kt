@@ -65,6 +65,7 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 
 private val Bg = Color(0xFF080910)
 private val Panel = Color(0xFF121522)
