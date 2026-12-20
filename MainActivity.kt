@@ -13,7 +13,6 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import android.util.Base64
-import com.google.android.gms.mlkit.codescanner.GmsBarcodeScanning
 import android.content.Intent
 import android.bluetooth.BluetoothManager
 import android.os.Build
