@@ -39,6 +39,16 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Align Java and Kotlin targets
+        run: |
+          cat >> "$PROJECT_DIR/app/build.gradle" <<'EOF'
+          tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+              kotlinOptions {
+                  jvmTarget = "1.8"
+              }
+          }
+          EOF
+
       - name: Build debug APK
         run: |
           cd "$PROJECT_DIR"
