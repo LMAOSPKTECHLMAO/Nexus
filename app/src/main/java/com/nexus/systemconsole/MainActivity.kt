@@ -1,4 +1,3 @@
-
 package com.nexus.systemconsole
 
 import android.Manifest
