@@ -57,6 +57,19 @@ jobs:
             exit 1
           fi
 
+      - name: Fix QR scanner dependency and imports
+        run: |
+          APP="$PROJECT_DIR/app"
+          SRC="$APP/src/main/java/com/nexus/systemconsole/MainActivity.kt"
+
+          sed -i 's/com\.google\.android\.gms\.mlkit\.vision\.codescanner/com.google.mlkit.vision.codescanner/g' "$SRC"
+
+          if [ -f "$APP/build.gradle.kts" ]; then
+            echo 'dependencies { implementation("com.google.android.gms:play-services-code-scanner:16.1.0") }' >> "$APP/build.gradle.kts"
+          else
+            echo "dependencies { implementation 'com.google.android.gms:play-services-code-scanner:16.1.0' }" >> "$APP/build.gradle"
+          fi
+
       - name: Build APK
         run: |
           cd "$PROJECT_DIR"
